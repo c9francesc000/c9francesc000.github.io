@@ -181,3 +181,13 @@ h1,.ptitle h1,.hl-typing{font:400 70px/1 Lora,Georgia,serif;letter-spacing:-.03e
 .brow{fill:#10551d}
 
 .dizzy img.mh{opacity:0}.dizzy img.ms{opacity:1}.eyesdz .eye{transition:none!important}
+
+/* mobile v2 */
+@media(max-width:599px){
+.work{padding-left:0;padding-right:0}
+.work .media{border-radius:0}
+.work .cap{padding:0 var(--pad)}
+.about{gap:48px}
+}
+@media(min-width:600px) and (max-width:1023px){.about{gap:48px}}
+.next-card::after{background:linear-gradient(to top,rgba(12,47,18,.92) 0,rgba(12,47,18,.7) 38%,rgba(12,47,18,.3) 72%,rgba(12,47,18,.12) 100%);opacity:1}

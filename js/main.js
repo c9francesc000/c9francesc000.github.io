@@ -94,6 +94,30 @@ if(portrait&&!reduce){
   var move=function(x,y){if(!dizzy&&!busy)look(x,y);nudge(x,y);track(x,y)};
   addEventListener('pointermove',function(e){move(e.clientX,e.clientY)});
   addEventListener('touchmove',function(e){var t=e.touches[0];move(t.clientX,t.clientY)},{passive:true});
+  // phone: tilt = look, shake = dizzy
+  var tiltOn=false,g0=null,b0=null,lastA=null,hits=[];
+  var onOri=function(e){if(e.gamma==null||e.beta==null)return;
+    if(g0===null){g0=e.gamma;b0=e.beta}
+    g0+=(e.gamma-g0)*.003;b0+=(e.beta-b0)*.003;
+    var nx=Math.max(-1,Math.min(1,(e.gamma-g0)/22)),ny=Math.max(-1,Math.min(1,(e.beta-b0)/22));
+    var r=svg.getBoundingClientRect(),cx=r.left+r.width/2+nx*60,cy=r.top+r.height/2+ny*60;
+    if(!dizzy&&!busy)look(cx,cy);
+    if(!dizzy)nudge(innerWidth*(.5+nx*.35),innerHeight*(.5+ny*.35))};
+  var onMot=function(e){var a=e.accelerationIncludingGravity;if(!a||a.x==null)return;
+    var now=performance.now();
+    if(lastA){var jk=Math.hypot(a.x-lastA[0],a.y-lastA[1],a.z-lastA[2]);if(jk>10)hits.push(now)}
+    lastA=[a.x,a.y,a.z];hits=hits.filter(function(t){return now-t<900});
+    if(hits.length>=5&&!dizzy&&!busy&&now>cool){hits=[];makeDizzy()}};
+  var startTilt=function(){if(tiltOn)return;tiltOn=true;addEventListener('deviceorientation',onOri);addEventListener('devicemotion',onMot)};
+  var askTilt=function(){
+    if(tiltOn||!('DeviceOrientationEvent' in window))return;
+    if(typeof DeviceOrientationEvent.requestPermission==='function'){
+      DeviceOrientationEvent.requestPermission().then(function(s){if(s==='granted')startTilt()}).catch(function(){})
+    }else startTilt()};
+  if('ontouchstart' in window||navigator.maxTouchPoints>0){
+    if(typeof DeviceOrientationEvent==='undefined'||typeof DeviceOrientationEvent.requestPermission!=='function')startTilt();
+    portrait.addEventListener('click',askTilt);
+  }
 }
 
 // headline with typing
