@@ -78,18 +78,21 @@ if(portrait&&!reduce){
     if(reduce){bt=to;draw(bt);return}
     (function step(now){var p=Math.min(1,(now-t0)/dur);bt=from+(to-from)*ease(p);draw(bt);if(p<1)braf=requestAnimationFrame(step)})(t0)};
   if(B){draw(0)}
-  var busy=false,t1,t2;
+  var busy=false,t1,t2,t3,t4,pv=matchMedia('(hover:none)').matches?portrait.querySelector('.pv'):null;
+  if(pv){pv.preload='auto';pv.play().catch(function(){})}
   portrait.addEventListener('animationend',function(e){if(e.animationName==='shake')portrait.classList.remove('shake')});
   portrait.addEventListener('selectstart',function(e){e.preventDefault()});
   portrait.addEventListener('dragstart',function(e){e.preventDefault()});
   portrait.addEventListener('mousedown',function(e){e.preventDefault()});
   portrait.addEventListener('click',function(){
     if(dizzy)return;
-    busy=true;samples=[];clearTimeout(t1);clearTimeout(t2);
+    busy=true;samples=[];clearTimeout(t1);clearTimeout(t2);clearTimeout(t3);clearTimeout(t4);
+    if(pv){pv.pause();try{pv.currentTime=0}catch(e){}portrait.classList.add('vhide')}
     portrait.classList.remove('angry');portrait.classList.add('hurt');if(B)morph(0);
     portrait.classList.remove('shake');void portrait.offsetWidth;portrait.classList.add('shake');
     t1=setTimeout(function(){portrait.classList.remove('hurt');portrait.classList.add('angry');if(B)morph(1);
-      t2=setTimeout(function(){portrait.classList.remove('angry');if(B)morph(0);busy=false},1100)},800);
+      t2=setTimeout(function(){portrait.classList.remove('angry');if(B)morph(0);busy=false;
+        if(pv)t3=setTimeout(function(){portrait.classList.remove('vhide');t4=setTimeout(function(){pv.play().catch(function(){})},500)},600)},1100)},800);
   });
   var move=function(x,y){if(!dizzy&&!busy)look(x,y);nudge(x,y);track(x,y)};
   if(!matchMedia('(hover:none)').matches){addEventListener('pointermove',function(e){move(e.clientX,e.clientY)})}
