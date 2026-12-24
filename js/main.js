@@ -163,3 +163,11 @@ if(figs.length){
   });
 }
 })();
+
+// touch devices, About page: the header logo stays still (the big face is already animated)
+(function(){var p=document.getElementById('portrait'),v=document.querySelector('.logo-face');
+  if(!p||!v||!matchMedia('(hover:none)').matches)return;
+  v.removeAttribute('autoplay');v.pause();try{v.currentTime=0}catch(e){}
+  v.addEventListener('play',function(){v.pause()});
+  v.addEventListener('loadeddata',function(){v.pause();try{v.currentTime=0}catch(e){}});
+})();
