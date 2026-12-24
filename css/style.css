@@ -191,3 +191,5 @@ h1,.ptitle h1,.hl-typing{font:400 70px/1 Lora,Georgia,serif;letter-spacing:-.03e
 @media(prefers-reduced-motion:reduce){.pv{display:none}}
 .hurt .pv,.angry .pv,.vhide .pv{opacity:0}
 .next-card::after{background:linear-gradient(to top,rgba(12,47,18,.92) 0,rgba(12,47,18,.7) 38%,rgba(12,47,18,.3) 72%,rgba(12,47,18,.12) 100%);opacity:1}
+
+@media(hover:none) and (min-width:600px){.ptitle .nb{white-space:nowrap}}
