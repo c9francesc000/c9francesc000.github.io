@@ -186,8 +186,8 @@ h1,.ptitle h1,.hl-typing{font:400 70px/1 Lora,Georgia,serif;letter-spacing:-.03e
 @media(max-width:599px){.work .media{border-radius:3px}.about{gap:68px}}
 @media(min-width:600px) and (max-width:1023px){.about{gap:64px}}
 .pv{display:none;position:absolute;left:-3.59%;top:0;width:103.59%;height:100%;object-fit:fill;pointer-events:none}
-.portrait img.fv,.portrait img.te{display:none}
-@media(hover:none){.pv{display:block;mix-blend-mode:darken}.portrait{will-change:auto;transition:none}.portrait:not(.hurt):not(.angry):not(.vhide)>img,.portrait:not(.hurt):not(.angry):not(.vhide)>svg{visibility:hidden}.portrait>img:first-child{opacity:0}.portrait img.fv,.portrait img.te{display:block;position:absolute;inset:0}.portrait img.te,.portrait img.mh,.portrait img.ms{display:none!important}.portrait svg>g{transform:translate(3.5px,1.67px)}.portrait img.mh,.portrait img.ms{transform:translate(.267%,.117%)}}
+.portrait img.fv{display:none}.tick{display:none;fill:#10551d}
+@media(hover:none){.pv{display:block;mix-blend-mode:darken}.portrait{will-change:auto;transition:none}.portrait:not(.hurt):not(.angry):not(.vhide)>img,.portrait:not(.hurt):not(.angry):not(.vhide)>svg{visibility:hidden}.portrait>img:first-child{opacity:0}.portrait img.fv{display:block;position:absolute;inset:0}.portrait img.mh,.portrait img.ms{display:none!important}.tick{display:block}.portrait svg>g{transform:translate(3.5px,1.67px)}.portrait img.mh,.portrait img.ms{transform:translate(.267%,.117%)}}
 @media(prefers-reduced-motion:reduce){.pv{display:none}}
 .hurt .pv,.angry .pv,.vhide .pv{opacity:0}
 .next-card::after{background:linear-gradient(to top,rgba(12,47,18,.92) 0,rgba(12,47,18,.7) 38%,rgba(12,47,18,.3) 72%,rgba(12,47,18,.12) 100%);opacity:1}
