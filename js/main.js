@@ -80,7 +80,7 @@ if(portrait&&!reduce){
   if(B){draw(0)}
   // chin tick (touch): happy -> sad morph by bending the shape downward
   var TK=window.TICK,tickEl=portrait.querySelector('.tick'),tt=0,traf=0,touchTick=!!(TK&&tickEl&&matchMedia('(hover:none)').matches);
-  var drawTick=function(t){if(!touchTick)return;var p=TK.pts,s='M';for(var i=0;i<p.length;i+=2){var u=Math.max(0,(p[i]-285)/112);s+=(i?' L':'')+p[i].toFixed(1)+' '+(p[i+1]+t*34*u*u).toFixed(1)}tickEl.setAttribute('d',s+'Z')};
+  var drawTick=function(t){if(!touchTick)return;var A=TK.a,B=TK.b,s='M';for(var i=0;i<A.length;i+=2){s+=(i?' L':'')+(A[i]+(B[i]-A[i])*t).toFixed(1)+' '+(A[i+1]+(B[i+1]-A[i+1])*t).toFixed(1)}tickEl.setAttribute('d',s+'Z')};
   var tmorph=function(to){if(!touchTick)return;cancelAnimationFrame(traf);var from=tt,t0=performance.now(),dur=520*Math.abs(to-from)||1;
     (function step(now){var p=Math.max(0,Math.min(1,(now-t0)/dur));tt=from+(to-from)*ease(p);drawTick(tt);if(p<1)traf=requestAnimationFrame(step)})(t0)};
   drawTick(0);
