@@ -76,7 +76,7 @@ if(portrait&&!reduce){
   var ease=function(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
   var morph=function(to){btar=to;cancelAnimationFrame(braf);var from=bt,t0=performance.now(),dur=520*Math.abs(to-from)||1;
     if(reduce){bt=to;draw(bt);return}
-    (function step(now){var p=Math.min(1,(now-t0)/dur);bt=from+(to-from)*ease(p);draw(bt);if(p<1)braf=requestAnimationFrame(step)})(t0)};
+    (function step(now){var p=Math.max(0,Math.min(1,(now-t0)/dur));bt=from+(to-from)*ease(p);draw(bt);if(p<1)braf=requestAnimationFrame(step)})(t0)};
   if(B){draw(0)}
   var busy=false,t1,t2,t3,t4,pv=matchMedia('(hover:none)').matches?portrait.querySelector('.pv'):null;
   if(pv){pv.preload='auto';pv.play().catch(function(){})}
