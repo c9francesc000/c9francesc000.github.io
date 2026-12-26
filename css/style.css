@@ -194,12 +194,12 @@ h1,.ptitle h1,.hl-typing{font:400 70px/1 Lora,Georgia,serif;letter-spacing:-.03e
 
 @media(hover:none) and (min-width:600px){.ptitle .nb{white-space:nowrap}}
 
-/* ---- China edition ---- */
-html.cn{--g:#B3161E;--g2:#A8141C;--gr:179,22,30;--dk:74,8,12;--dkh:#4a080c}
-html.cn body{font-family:Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",system-ui,sans-serif}
-html.cn h1,html.cn .hl-typing,html.cn .ptitle h1,html.cn .logo-name,html.cn .nt{font-family:Lora,"Songti SC","STSong","SimSun","Noto Serif CJK SC","Noto Serif SC",serif;letter-spacing:0}
-html.cn .menu a span,html.cn .aw b,html.cn dt{letter-spacing:0}
-html.cn .ptitle .nb{white-space:normal}
-.dragon{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:60;display:none;overflow:visible}
-html.cn .dragon{display:block}
-.dragon path{vector-effect:non-scaling-stroke}
+/* ---- Japan edition ---- */
+html.jp{--bg:#fff;--g:#BC002D;--g2:#BC002D;--gr:188,0,45;--dk:84,0,22;--dkh:#540016;--cream:#fff}
+html.jp .media{background:#f3f3f3}html.jp .g{background:#f3f3f3}
+html.jp body{font-family:Inter,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo","Noto Sans CJK JP","Noto Sans JP",system-ui,sans-serif}
+html.jp h1,html.jp .hl-typing,html.jp .ptitle h1,html.jp .logo-name,html.jp .nt{font-family:Lora,"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif CJK JP","Noto Serif JP",serif;letter-spacing:0}
+html.jp .menu a span,html.jp .aw b,html.jp dt{letter-spacing:0}
+html.jp .ptitle .nb{white-space:normal}
+.manga{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:60;display:none}
+html.jp .manga{display:block}
