@@ -32,7 +32,7 @@ if(portrait&&!reduce){
   var easeIO=function(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
   eyes.forEach(function(e,i){var A=EM[i].a,n=A.length/2,ar=0,mx=0,my=0;for(var q=0;q<n;q++){var x1=A[2*q],y1=A[2*q+1],x2=A[2*((q+1)%n)],y2=A[2*((q+1)%n)+1];ar+=x1*y2-x2*y1;mx+=x1;my+=y1}
     DOT[i]={x:mx/n,y:my/n,d:2*Math.sqrt(Math.abs(ar)/2/Math.PI)*.9};
-    var p=document.createElementNS(NS,'path');p.setAttribute('fill','none');p.setAttribute('stroke','#10551d');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');p.style.opacity=0;svg.appendChild(p);SP[i]=p});
+    var p=document.createElementNS(NS,'path');p.setAttribute('fill','none');p.setAttribute('stroke',getComputedStyle(document.documentElement).getPropertyValue('--g2').trim()||'#10551d');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');p.style.opacity=0;svg.appendChild(p);SP[i]=p});
   var D2=[108,100],SG=[1,-1];
   // e: 0 = dot, 1 = full spiral; ang in radians
   var paint=function(i,e,ox,oy,ang){
@@ -107,7 +107,7 @@ if(portrait&&!reduce){
 // headline with typing
 (function(){
   var hl=document.querySelector('.hl');if(!hl)return;
-  var phrases=JSON.parse(hl.dataset.phrases),rotate=hl.dataset.rotate==='1';
+  var phrases=JSON.parse(hl.dataset.phrases),rotate=hl.dataset.rotate==='1';hl.__set=function(a){phrases=a};
   var text=hl.querySelector('.hl-text'),typ=hl.querySelector('.hl-typing');
   var pick=function(){
     if(phrases.length<2)return 0;
