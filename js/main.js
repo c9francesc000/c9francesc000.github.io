@@ -20,11 +20,19 @@ if(loops.length&&!reduce&&'IntersectionObserver' in window){
 var portrait=document.getElementById('portrait');
 if(portrait&&!reduce){
   var eyes=portrait.querySelectorAll('.eye'),svg=portrait.querySelector('svg');
-  var offs=[[0,0],[0,0]];
+  var offs=[[0,0],[0,0]],tgt=[[0,0],[0,0]],eraf=0,elast=0;
+  // both eyes glide together, same speed, driven by one frame loop (no CSS transition: Safari times each eye differently)
+  var eyeStep=function(now){eraf=0;var dt=Math.min(now-(elast||now),50);elast=now;
+    if(typeof dizzy!=='undefined'&&dizzy||typeof busy!=='undefined'&&busy){elast=0;return}
+    var f=1-Math.exp(-dt/45),more=false;
+    eyes.forEach(function(e,i){var o=offs[i],t=tgt[i],nx=o[0]+(t[0]-o[0])*f,ny=o[1]+(t[1]-o[1])*f;
+      if(Math.abs(t[0]-nx)>.03||Math.abs(t[1]-ny)>.03)more=true;else{nx=t[0];ny=t[1]}
+      offs[i]=[nx,ny];e.style.transform='translate('+nx.toFixed(2)+'px,'+ny.toFixed(2)+'px)'});
+    if(more)eraf=requestAnimationFrame(eyeStep);else elast=0};
   var look=function(cx,cy){var r=svg.getBoundingClientRect(),s=r.width/svg.viewBox.baseVal.width;
     eyes.forEach(function(e,idx){var b=e.getBBox(),ex=r.left+(b.x+b.width/2)*s,ey=r.top+(b.y+b.height/2)*s;
       var dx=cx-ex,dy=cy-ey,d=Math.hypot(dx,dy)||1,m=Math.min(d/6,24)/s*s;
-      var k=Math.min(24,d/s/8);offs[idx]=[dx/d*k,dy/d*k];e.style.transform='translate('+(dx/d*k)+'px,'+(dy/d*k)+'px)'})};
+      var k=Math.min(24,d/s/8);tgt[idx]=[dx/d*k,dy/d*k]});if(!eraf)eraf=requestAnimationFrame(eyeStep)};
   var nudge=function(cx,cy){var nx=Math.max(-1,Math.min(1,(cx/innerWidth-.5)*2)),ny=Math.max(-1,Math.min(1,(cy/innerHeight-.5)*2));
     portrait.style.transform='translate('+(nx*14).toFixed(1)+'px,'+(ny*9).toFixed(1)+'px) rotate('+(nx*1.1).toFixed(2)+'deg)'};
   var dizzy=false,samples=[],cool=0;
@@ -185,4 +193,26 @@ if(figs.length){
   v.removeAttribute('autoplay');v.pause();try{v.currentTime=0}catch(e){}
   v.addEventListener('play',function(){v.pause()});
   v.addEventListener('loadeddata',function(){v.pause();try{v.currentTime=0}catch(e){}});
+})();
+
+// Safari / WebKit: draw the header loops on a canvas (darken over the page colour) instead of relying on mix-blend-mode on <video>
+;(function(){
+var ua=navigator.userAgent,wk=/AppleWebKit/.test(ua)&&!/Chrome|Chromium|OPR|Edg|Android/.test(ua)||/iPhone|iPad|iPod/.test(ua);
+if(wk||/[?&]wk=1/.test(location.search)){
+  document.documentElement.classList.add('wk');
+  document.querySelectorAll('.logo video').forEach(function(v){
+    var c=document.createElement('canvas');c.className=v.className;c.setAttribute('aria-hidden','true');
+    var x=c.getContext('2d'),w=+v.getAttribute('width')||260,h=+v.getAttribute('height')||274;c.width=w;c.height=h;
+    v.parentNode.insertBefore(c,v);
+    var draw=function(){
+      if(v.readyState<2||!v.videoWidth)return;
+      if(c.width!==v.videoWidth){c.width=v.videoWidth;c.height=v.videoHeight}
+      x.globalCompositeOperation='source-over';x.fillStyle=getComputedStyle(document.body).backgroundColor;x.fillRect(0,0,c.width,c.height);
+      x.globalCompositeOperation='darken';x.drawImage(v,0,0,c.width,c.height)};
+    var loop=function(){draw();if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(loop);else requestAnimationFrame(loop)};
+    ['loadeddata','seeked','pause','play','playing'].forEach(function(n){v.addEventListener(n,draw)});
+    loop();
+    var p=v.play();p&&p.catch(function(){});
+  });
+}
 })();

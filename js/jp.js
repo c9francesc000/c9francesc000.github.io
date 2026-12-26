@@ -12,7 +12,7 @@
     var Z=window.ZH||{};
     var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n,list=[];
     while((n=w.nextNode())){var p=n.parentNode&&n.parentNode.nodeName;if(p==='SCRIPT'||p==='STYLE')continue;list.push(n)}
-    list.forEach(function(n){var z=Z[norm(n.data)];if(z)n.data=n.data.match(/^\s*/)[0]+z+n.data.match(/\s*$/)[0]});
+    var cjk=/[\u3000-\u30ff\u3400-\u9fff]/;list.forEach(function(n){var z=Z[norm(n.data)];if(z){var a=n.data.match(/^\s*/)[0],b=n.data.match(/\s*$/)[0];if(cjk.test(z.charAt(0)))a='';if(cjk.test(z.charAt(z.length-1)))b='';n.data=a+z+b}});
     var h=document.querySelector('.ptitle h1');if(h){var z=Z[norm(h.textContent)];if(z)h.textContent=z}
     var nt=document.querySelector('.nt');if(nt){var z2=Z[norm(nt.textContent.replace('→',''))];if(z2)nt.textContent=z2+' →'}
     [].forEach.call(document.querySelectorAll('[alt],[aria-label]'),function(e){
