@@ -226,7 +226,7 @@ html.jp .manga{display:block}
 .eye{transition:fill .12s!important}
 /* Safari/WebKit: the name and face loops are painted on a canvas, so no lighter box behind them */
 .logo canvas{display:block;height:var(--face);width:auto;aspect-ratio:260/274;transition:height .3s ease}
-.wk .logo video{position:absolute;width:1px!important;height:1px!important;opacity:0;pointer-events:none;mix-blend-mode:normal}
+.wk .logo video{position:absolute;width:1px!important;height:1px!important;opacity:.01;pointer-events:none;mix-blend-mode:normal}
 /* about bio: "on the left" on wide screens, "up here" when the face sits above the text */
 .oU{display:none}
 @media(max-width:1023px){.oL{display:none}.oU{display:inline}}
