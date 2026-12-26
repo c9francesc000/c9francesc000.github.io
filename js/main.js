@@ -107,24 +107,30 @@ if(portrait&&!reduce){
 // headline with typing
 (function(){
   var hl=document.querySelector('.hl');if(!hl)return;
-  var phrases=JSON.parse(hl.dataset.phrases),rotate=hl.dataset.rotate==='1';hl.__set=function(a){phrases=a};
+  var phrases=JSON.parse(hl.dataset.phrases),rotate=hl.dataset.rotate==='1';var skip=matchMedia('(hover:none)').matches?JSON.parse(hl.dataset.skipTouch||'[]'):[];
+  var filt=function(a){return a.filter(function(_,i){return skip.indexOf(i)<0})};
+  var L=JSON.parse(hl.dataset.late||'[]'),late=filt(phrases.map(function(_,i){return L.indexOf(i)>=0}));
+  phrases=filt(phrases);hl.__set=function(a){phrases=filt(a)};
+  var firstVisit=true;try{firstVisit=!localStorage.getItem('hl-seen');localStorage.setItem('hl-seen','1')}catch(e){}
   var text=hl.querySelector('.hl-text'),typ=hl.querySelector('.hl-typing');
-  var pick=function(){
+  var pick=function(noLate){
     if(phrases.length<2)return 0;
-    var st;try{st=JSON.parse(localStorage.getItem('hl-bag')||'{}')}catch(e){st={}}
+    var st;try{st=JSON.parse(localStorage.getItem('hl-bag2')||'{}')}catch(e){st={}}
     var used=(st.used||[]).filter(function(i){return i<phrases.length}),last=st.last;
     var pool=[];for(var i=0;i<phrases.length;i++)if(used.indexOf(i)<0&&i!==last)pool.push(i);
     if(!pool.length){used=[];for(var k=0;k<phrases.length;k++)if(k!==last)pool.push(k)}
+    if(noLate){var p2=pool.filter(function(i){return!late[i]});if(p2.length)pool=p2}
     var n=pool[Math.floor(Math.random()*pool.length)];used.push(n);
-    try{localStorage.setItem('hl-bag',JSON.stringify({used:used,last:n}))}catch(e){}
+    try{localStorage.setItem('hl-bag2',JSON.stringify({used:used,last:n}))}catch(e){}
     return n;
   };
   var setH=function(el){hl.style.height=el.offsetHeight+'px'};
   var reset=function(el){el.style.transition='none';el.classList.remove('is-in','is-out');void el.offsetWidth;el.style.transition=''};
   var inn=function(el){reset(el);void el.offsetWidth;el.classList.add('is-in')};
   var out=function(el){el.classList.remove('is-in');el.classList.add('is-out')};
+  var put=function(first){var s=phrases[pick(first)];text.innerHTML=s};
   var cur=text;
-  text.innerHTML=phrases[pick()];
+  put(firstVisit);
   if(reduce){text.classList.add('is-in');hl.style.height='auto';hl.style.transition='none';text.style.position='static';text.style.opacity=1;text.style.transform='none';return}
   addEventListener('resize',function(){setH(cur)});
   var showTyping=function(cb){inn(typ);cur=typ;setH(typ);setTimeout(cb,800)};
@@ -132,7 +138,7 @@ if(portrait&&!reduce){
   var loop=function(){
     setTimeout(function(){
       out(text);
-      setTimeout(function(){showTyping(function(){text.innerHTML=phrases[pick()];showText();loop()})},350);
+      setTimeout(function(){showTyping(function(){put();showText();loop()})},350);
     },5000);
   };
   setH(typ);

@@ -154,6 +154,7 @@ h1,.ptitle h1,.hl-typing{font:400 70px/1 Lora,Georgia,serif;letter-spacing:-.03e
 @keyframes hop{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-.22em)}}
 @media(prefers-reduced-motion:reduce){.dots i{animation:none}}
 .hl-text i{font-style:italic}
+.hl-text.long{line-height:1}
 
 .closed{fill:var(--g2);opacity:0;transform:translate(7px,13px)}
 .portrait img.bl,.portrait img.br{position:absolute;inset:0;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
