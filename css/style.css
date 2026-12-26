@@ -204,3 +204,10 @@ html.jp .menu a span,html.jp .aw b,html.jp dt{letter-spacing:0}
 html.jp .ptitle .nb{white-space:normal}
 .manga{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:60;display:none}
 html.jp .manga{display:block}
+
+/* home: headline fills the first screen, centred; the first project peeks from below */
+.home{--peek:clamp(56px,11vh,110px)}
+@supports(height:100svh){.home{--peek:clamp(56px,11svh,110px)}}
+.home .headline{display:flex;align-items:center;justify-content:center;text-align:center;height:calc(100vh - var(--peek));margin-top:calc(-1*var(--navh));padding:0 var(--pad);min-height:340px}
+@supports(height:100svh){.home .headline{height:calc(100svh - var(--peek))}}
+.home .headline .hl{width:100%}
