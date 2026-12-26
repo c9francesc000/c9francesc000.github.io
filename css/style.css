@@ -230,3 +230,78 @@ html.jp .manga{display:block}
 /* about bio: "on the left" on wide screens, "up here" when the face sits above the text */
 .oU{display:none}
 @media(max-width:1023px){.oL{display:none}.oU{display:inline}}
+/* ---- merch tile with the card */
+a.tile-wrap{text-decoration:none;color:inherit}
+.tile{overflow:visible}
+.tcard{position:absolute;left:11%;top:50%;width:78%;height:auto;transform:translateY(-50%) rotate(-3deg);box-shadow:0 10px 24px rgba(var(--dk),.18),0 1px 3px rgba(var(--dk),.2);transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
+a.tile-wrap:hover .tcard{transform:translateY(-52%) rotate(-1deg)}
+/* ---- product page */
+.prod{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);padding:32px var(--pad) 96px;align-items:start}
+.stage-wrap{position:relative;aspect-ratio:1;border-radius:var(--r);background:rgba(var(--gr),.10);overflow:hidden}
+.slides{position:absolute;inset:0;touch-action:pan-y}
+.slide{position:absolute;inset:0;display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .3s ease}
+.cardimg{width:80%;height:auto;display:block;box-shadow:0 14px 30px rgba(var(--dk),.2),0 1px 3px rgba(var(--dk),.22);-webkit-user-drag:none;user-select:none}
+.arr{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:50%;background:rgba(var(--gr),.12);color:var(--g);font:400 26px/1 Inter,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0 0 3px;transition:background .2s}
+.arr:hover{background:rgba(var(--gr),.22)}.prev{left:14px}.next{right:14px}
+@media(hover:none){.arr{display:none}}
+.thumbs{display:flex;gap:12px;margin-top:12px}
+.th{position:relative;flex:0 0 auto;width:calc((100% - 24px)/3);aspect-ratio:1.4;border:0;border-radius:calc(var(--r) - 4px);background:rgba(var(--gr),.10);cursor:pointer;display:grid;place-items:center;padding:0;overflow:hidden;outline:2px solid transparent;outline-offset:-2px;transition:outline-color .2s}
+.th.on{outline-color:var(--g)}
+.th>img{width:70%;height:auto;box-shadow:0 3px 8px rgba(var(--dk),.2)}
+.th .mini{display:block;width:62%;perspective:300px}.th .mini img{display:block;width:100%;transform:rotateY(-34deg) rotateX(8deg);box-shadow:0 4px 10px rgba(var(--dk),.25)}
+.th3 b{position:absolute;right:8px;bottom:6px;font:500 12px/1 Inter,sans-serif;letter-spacing:.06em;color:var(--g)}
+/* 3D */
+.s3d .scene{position:absolute;inset:0;display:grid;place-items:center;perspective:1500px;outline:none}
+.s3d.live .scene{touch-action:none;cursor:grab}.s3d.live .scene.drag{cursor:grabbing}
+.card3d{position:relative;width:var(--w,300px);height:calc(var(--w,300px)/1.75);--t:calc(var(--w,300px)*.012);transform-style:preserve-3d;will-change:transform}
+.card3d .f{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden}
+.card3d .f img{display:block;width:100%;height:100%;-webkit-user-drag:none;user-select:none;pointer-events:none}
+.card3d .ff{transform:translateZ(calc(var(--t)/2))}
+.card3d .fb{transform:rotateY(180deg) translateZ(calc(var(--t)/2))}
+.card3d .ed{position:absolute;background:#d9d4bb}
+.card3d .el,.card3d .er{width:var(--t);height:100%;top:0}
+.card3d .el{left:calc(var(--t)/-2);transform:rotateY(90deg)}.card3d .er{left:calc(100% - var(--t)/2);transform:rotateY(90deg)}
+.card3d .et,.card3d .eb{height:var(--t);width:100%;left:0}
+.card3d .et{top:calc(var(--t)/-2);transform:rotateX(90deg)}.card3d .eb{top:calc(100% - var(--t)/2);transform:rotateX(90deg)}
+.s3d .shadow{position:absolute;left:50%;bottom:11%;width:62%;height:7%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(var(--dk),.28),rgba(var(--dk),0));pointer-events:none}
+.b3d{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);min-width:72px;height:44px;padding:0 22px;border:0;border-radius:22px;background:var(--g2);color:var(--cream);font:500 16px/1 Inter,sans-serif;letter-spacing:.08em;cursor:pointer}
+.b3d:hover{background:var(--dkh)}
+.hint{position:absolute;left:0;right:0;bottom:7%;text-align:center;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s}
+.s3d.live .b3d{display:none}.s3d.live .hint{opacity:.6}
+/* info */
+.pinfo{padding-top:8px}
+.pname{font:400 64px/1.02 Lora,Georgia,serif;letter-spacing:-.03em;margin-bottom:28px}
+.pdesc{font-size:18px;line-height:1.55;max-width:34em;margin-bottom:14px}
+.pmeta{font-size:15px;opacity:.6;margin:6px 0 34px}
+.buy{display:flex;gap:14px;align-items:stretch;flex-wrap:wrap}
+.qty{display:flex;align-items:center;border:1.5px solid var(--g);border-radius:28px;height:56px}
+.qty button{width:52px;height:100%;border:0;background:none;color:var(--g);font:400 24px/1 Inter,sans-serif;cursor:pointer;border-radius:28px;padding:0 0 2px}
+.qty button:hover{background:rgba(var(--gr),.1)}
+.qn{min-width:34px;text-align:center;font:500 18px/1 Inter,sans-serif}
+.sold{flex:1 1 200px;min-width:180px;height:56px;border:1.5px solid rgba(var(--gr),.35);border-radius:28px;background:rgba(var(--gr),.08);color:var(--g);opacity:.7;font:500 17px/1 Inter,sans-serif;letter-spacing:.02em;cursor:not-allowed}
+@media(max-width:1023px){.prod{grid-template-columns:1fr;gap:32px;padding:24px var(--pad) 64px}.pname{font-size:52px}.stage-wrap{aspect-ratio:1.15}}
+@media(max-width:599px){.pname{font-size:42px;margin-bottom:20px}.pdesc{font-size:17px}.stage-wrap{aspect-ratio:1}.thumbs{gap:8px}.th{width:calc((100% - 16px)/3)}}
+.prod{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.stage-wrap{aspect-ratio:1.1}
+.pname{font-size:56px}
+@media(max-width:1023px){.prod{grid-template-columns:1fr}.pname{font-size:48px}.stage-wrap{aspect-ratio:1.15}}
+@media(max-width:599px){.pname{font-size:40px}.stage-wrap{aspect-ratio:1}}
+.pname .pcount{font-size:.5em;letter-spacing:-.01em;opacity:.55;white-space:nowrap}
+.pprice{font:500 26px/1 Inter,sans-serif;margin:-10px 0 28px}
+@media(max-width:599px){.pprice{font-size:22px;margin:-6px 0 22px}}
+.tile-wrap .cap .soldtag{opacity:.55}
+/* product images sit on a dark ground so the bright paper stands out */
+.tile.dark,.stage-wrap,.th{background:var(--dkh)}
+.tcard,.cardimg,.th>img,.th .mini img{box-shadow:0 14px 30px rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.5)}
+.th>img,.th .mini img{box-shadow:0 4px 10px rgba(0,0,0,.5)}
+.th.on{outline-color:var(--cream)}
+.th3 b{color:var(--cream)}
+.arr{background:rgba(255,255,255,.14);color:var(--cream)}.arr:hover{background:rgba(255,255,255,.26)}
+.s3d .shadow{background:radial-gradient(closest-side,rgba(0,0,0,.5),rgba(0,0,0,0))}
+.hint{color:var(--cream)}
+.b3d{top:50%;bottom:auto;transform:translate(-50%,-50%);background:var(--cream);color:var(--dkh);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.b3d:hover{background:#fff}
+.hint{bottom:5%}
+.b3d{background:var(--g2);color:var(--cream);box-shadow:0 0 0 2px var(--cream),0 8px 22px rgba(0,0,0,.4)}
+.b3d:hover{background:var(--dkh)}
