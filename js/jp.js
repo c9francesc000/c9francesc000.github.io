@@ -2,7 +2,7 @@
 (function(){
   var done=false;
   var SET={'face.png':1,'face-404.png':1,'face-video.png':1,'mouth-happy.png':1,'mouth-sad.png':1,'favicon.png':1,
-    'logo-faccia.mp4':1,'logo-nome.mp4':1,'about-faccia.mp4':1,'logo-faccia-poster.png':1,'logo-nome-poster.png':1,'about-faccia-poster.jpg':1};
+    'logo-faccia.mp4':1,'logo-nome.mp4':1,'about-faccia.mp4':1,'logo-faccia-poster.png':1,'logo-nome-poster.png':1,'about-faccia-poster.jpg':1,'card-front.jpg':1,'card-back.jpg':1};
   var jpUrl=function(u){
     if(!u)return u;var m=u.match(/^(.*assets\/(?:img|video)\/)([^\/?#]+)\.(png|jpg|mp4)$/);
     return(m&&SET[m[2]+'.'+m[3]])?m[1]+m[2]+'-jp.'+m[3]:u;

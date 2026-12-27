@@ -229,3 +229,28 @@ var qn=g.parentNode.querySelector('.qn'),n=0;
 g.parentNode.querySelector('.qm').addEventListener('click',function(){n=Math.max(0,n-1);qn.textContent=n});
 g.parentNode.querySelector('.qp').addEventListener('click',function(){n=Math.min(99,n+1);qn.textContent=n});
 })();
+
+// about page: dictionary pop-up on "the torrezno."
+;(function(){
+var t=document.querySelector('.torr'),tip=document.getElementById('torrtip');if(!t||!tip)return;
+var tm=0;
+var place=function(){var r=t.getClientRects()[0]||t.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight,vw=document.documentElement.clientWidth,vh=innerHeight;
+  var x=Math.max(12,Math.min(r.left,vw-w-12)),y=r.top-h-10;if(y<12)y=Math.min(r.bottom+10,vh-h-12);
+  tip.style.left=x+'px';tip.style.top=y+'px'};
+var at=0;var show=function(){at=performance.now();clearTimeout(tm);place();tip.classList.add('show');t.classList.add('open');tip.setAttribute('aria-hidden','false')};
+var hide=function(){tm=setTimeout(function(){tip.classList.remove('show');t.classList.remove('open');tip.setAttribute('aria-hidden','true')},90)};
+t.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')show()});t.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')hide()});t.addEventListener('focus',show);t.addEventListener('blur',hide);
+t.addEventListener('click',function(e){e.stopPropagation();if(performance.now()-at<500)return;tip.classList.contains('show')?hide():show()});
+document.addEventListener('click',function(){if(tip.classList.contains('show'))hide()});
+addEventListener('scroll',function(){if(tip.classList.contains('show'))place()},{passive:true});
+addEventListener('resize',function(){if(tip.classList.contains('show'))place()});
+})();
+
+// product page: physical card / digital asset switch
+;(function(){
+var s=document.getElementById('fmt'),box=document.querySelector('.pinfo');if(!s||!box)return;
+var set=function(){box.setAttribute('data-opt',s.value)};
+s.value='physical';set();
+s.addEventListener('change',set);
+addEventListener('pageshow',function(){s.value='physical';set()});
+})();
