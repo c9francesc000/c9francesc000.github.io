@@ -189,7 +189,7 @@ if(figs.length){
 
 // touch devices, About page: the header logo stays still (the big face is already animated)
 (function(){var p=document.getElementById('portrait'),v=document.querySelector('.logo-face');
-  if(!p||!v||!matchMedia('(hover:none)').matches)return;
+  if(!p||!v||typeof v.pause!=='function'||!matchMedia('(hover:none)').matches)return;
   v.removeAttribute('autoplay');v.pause();try{v.currentTime=0}catch(e){}
   v.addEventListener('play',function(){v.pause()});
   v.addEventListener('loadeddata',function(){v.pause();try{v.currentTime=0}catch(e){}});
@@ -240,8 +240,14 @@ var place=function(){var r=t.getClientRects()[0]||t.getBoundingClientRect(),w=ti
 var at=0;var show=function(){at=performance.now();clearTimeout(tm);place();tip.classList.add('show');t.classList.add('open');tip.setAttribute('aria-hidden','false')};
 var hide=function(){tm=setTimeout(function(){tip.classList.remove('show');t.classList.remove('open');tip.setAttribute('aria-hidden','true')},90)};
 t.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')show()});t.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')hide()});t.addEventListener('focus',show);t.addEventListener('blur',hide);
-t.addEventListener('click',function(e){e.stopPropagation();if(performance.now()-at<500)return;tip.classList.contains('show')?hide():show()});
+var tg=function(e){e.stopPropagation();if(performance.now()-at<400)return;tip.classList.contains('show')?hide():show()};
+var lastUp=0;
+t.addEventListener('pointerup',function(e){if(e.pointerType==='mouse')return;lastUp=performance.now();tg(e)});
+t.addEventListener('touchend',function(e){if(performance.now()-lastUp<400)return;lastUp=performance.now();tg(e)},{passive:true});
+t.addEventListener('click',function(e){if(performance.now()-lastUp<700){e.stopPropagation();return}tg(e)});
+document.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'&&tip.classList.contains('show')&&!t.contains(e.target)&&!tip.contains(e.target))hide()});
 document.addEventListener('click',function(){if(tip.classList.contains('show'))hide()});
+if(tip.parentNode!==document.body)document.body.appendChild(tip);
 addEventListener('scroll',function(){if(tip.classList.contains('show'))place()},{passive:true});
 addEventListener('resize',function(){if(tip.classList.contains('show'))place()});
 })();
